@@ -1,0 +1,53 @@
+#include<stdio.h>
+
+int main(){
+	int n ;
+	double Score ;
+	double totalScore = 0 , averageScore = 0 ;
+	int passed = 0 ;
+	int failed = 0 ;
+	
+	printf("nhap vao so luong hoc sinh (>0):") ;
+	scanf(" %d", &n ) ;
+	
+	while( n < 1 ){
+		printf("INVALID, please try again ") ;
+		printf("nhap vao so luong hoc sinh (>0)") ;
+		scanf(" %d", &n ) ;
+} 
+	
+	for ( int i =1; i <= n; i ++ ){
+	
+		while( 1 ) {
+			printf("diem cua tung hoc sinh ( 0 -> 10):", i) ;
+			scanf(" %lf", &Score ) ;
+		if( Score >= 0 && Score <= 10 ){
+			break ;
+		}
+		else
+		{
+			printf (" INVALID, please try again ") ;
+		}
+     }
+		
+			totalScore += Score ;
+	if ( Score >= 5 ){
+		passed++ ;
+	}
+	else {
+		failed++ ;
+ 	}
+}
+    
+	if( n > 0 ){
+    	averageScore = totalScore /n ;
+	}
+	
+	printf(" \nStatistics:\n ") ;
+	printf(" diem tong cua lop la:%2.lf\n" , totalScore ) ;
+	printf(" diem_trung_binh:%.2lf\n ", averageScore ) ;
+	printf(" so hoc sinh dau (n >= 5):%d\n ", passed ) ;
+	printf(" so hoc sinh rot (n < 5):%d\n ", failed ) ;
+	
+	return 0 ;
+}
